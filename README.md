@@ -51,20 +51,21 @@ created_at TIMESTAMP
 ## Запросы
 
 ```json
-POST localhost:8000/v1/materials
-body: {
+curl -X POST "http://localhost:8000/v1/materials" \
+-H "Content-Type: application/json" \
+-d '{
     "materials": [
         {"name": "steel", "qty": 120, "price_rub": 54.5},
-        {"name": "copper", "qty": 12.3, "price_rub": 640.0}
+        {"name": "copper", "qty": 12.3,  "price_rub": 640.0}
     ]
-}
+}'
 
 response: {
     { "total_cost_rub": 14412.00 }
 }
 
 
-GET localhost:8000/v1/materials/last
+curl -X GET "http://localhost:8000/v1/materials/last"
 
 response: {
     "results": [
