@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: calc_db
+    ports:
+      - "5432:5432"
+    volumes:
+        - postgres_data:/var/lib/postgresql/data
+  app:
+    container_name: calc_app
+    build:
+      context: calc_proj/.
+      dockerfile: Dockerfile
+      args:
+        REQUIREMENTS_FILE: requirements/linux.txt
+    depends_on:
+      - postgres
+    environment:
+      # FastAPI настройки
+      FASTAPI_HOST: "0.0.0.0"
+      FASTAPI_PORT: "8000"
+      FASTAPI_DEBUG: "True"
+      FASTAPI_DOCS: "True"
+      FASTAPI_DOCS_URL: "/docs"
+      # Настройки базы данных
+      DB_ENGINE: "postgresql+asyncpg"
+      DB_HOST: "host.docker.internal"
+      DB_PORT: "5432"
+      DB_NAME: "calc_db"
+      DB_USER: "user"
+      DB_PASSWORD: "password"
+    ports:
+      - "8000:8000"
+volumes:
+  postgres_data:

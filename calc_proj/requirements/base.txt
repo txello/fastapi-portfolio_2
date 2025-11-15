@@ -1,0 +1,10 @@
+# API
+fastapi==0.121.2
+uvicorn==0.38.0
+
+# Database
+sqlmodel==0.0.27
+asyncpg==0.30.0
+alembic==1.17.2
+# Env
+envserv==1.0.7

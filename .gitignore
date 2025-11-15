@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.tox/
+.pytest_cache/
+.ruff_cache/
